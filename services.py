@@ -142,7 +142,8 @@ def get_deputy_details_and_generate_wordcloud(deputy_id: int):
     ])
     
     wordcloud_path = os.path.join("cache_perfis", f"wordcloud_{deputy_id}.png")
-    generate_wordcloud(text_for_wordcloud, wordcloud_path)
+    if not os.path.exists(wordcloud_path):
+        generate_wordcloud(text_for_wordcloud, wordcloud_path)
 
     deputy_details["wordcloud_url"] = f"/deputados/{deputy_id}/wordcloud"
     return deputy_details
@@ -160,7 +161,8 @@ def get_party_details_and_generate_wordcloud(sigla: str):
     ])
 
     wordcloud_path = os.path.join("cache_perfis", f"wordcloud_party_{sigla}.png")
-    generate_wordcloud(text_for_wordcloud, wordcloud_path)
+    if not os.path.exists(wordcloud_path):
+        generate_wordcloud(text_for_wordcloud, wordcloud_path)
 
     return {
         "sigla": sigla,
